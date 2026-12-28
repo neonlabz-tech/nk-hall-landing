@@ -1,46 +1,32 @@
-# NK Function Hall — Public Website (Urelu | NK1 & NK2)
+# NK Function Hall — Public Website (Jaffna | NK1 & NK2)
 
-Bilingual (Tamil default `/ta`, English `/en`) public landing page built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **WhatsApp enquiry handoff**, and **Resend** email integration.
+Bilingual (Tamil `/ta` default, English `/en`) public landing page built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **WhatsApp enquiry handoff**, and **Resend** email support.
 
-## Setup & Commands (`pnpm`)
+## Package Manager
+
+This project uses **`pnpm`** (`pnpm@11.10.0`). Do not use `npm` or `yarn`.
+
+## Quick Start
 
 ```bash
+# 1. Install dependencies
 pnpm install
+
+# 2. Configure environment variables (WhatsApp, Phone, Resend)
 cp .env.example .env.local
+
+# 3. Run development server
 pnpm dev
 ```
 
-### Verification Commands
+## Build & Production
 
 ```bash
+# Type check & lint
 pnpm exec tsc --noEmit
 pnpm exec eslint .
+
+# Production build & start
 pnpm build
 pnpm start
 ```
-
-## Replacing Sample Assets
-
-- **Logo**: Place the approved logo in `public/images/branding/` and update `siteConfig.brand.logoSrc` and `logoIsSample: false` in `src/content/site-config.ts`.
-- **Hero Video & Poster**: Place the approved silent video in `public/videos/hero-hall.mp4` and poster in `public/images/branding/`, then update `siteConfig.media` in `src/content/site-config.ts`.
-- **Hall & Event Photos**: Replace sample SVGs under `public/images/halls/nk1/`, `public/images/halls/nk2/`, and `public/images/events/`, and update paths in `src/content/halls.ts` and `src/content/events.ts`.
-
-## Resend & WhatsApp Configuration
-
-Copy `.env.example` to `.env.local` and provide:
-- `NEXT_PUBLIC_NK_WHATSAPP_NUMBER` (verified international digits only, e.g. `94771234567`)
-- `NEXT_PUBLIC_NK_PRIMARY_PHONE`
-- `RESEND_API_KEY` (server-only)
-- `RESEND_FROM_EMAIL`
-- `NK_ENQUIRY_TO_EMAIL`
-
-## Unresolved Launch Inputs Checklist
-
-- [ ] Approved NK logo
-- [ ] Real NK1 and NK2 photographs
-- [ ] Approved silent hero video
-- [ ] Verified WhatsApp number
-- [ ] Verified telephone contacts
-- [ ] Verified Urelu venue address and Google Maps link/embed
-- [ ] Approved hall descriptions, facilities, and confirmed capacity figures (if displayed)
-- [ ] Approved event-specific menus and hall rules
