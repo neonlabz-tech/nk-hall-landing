@@ -64,8 +64,9 @@
   "eventsSection": {
     "eyebrow": "Event Categories",
     "heading": "Hosting Every Milestone Celebration",
-    "subtitle": "Select any event category below to prefill it directly in the enquiry form.",
-    "enquireEvent": "Enquire for This Event"
+    "subtitle": "View hall services, menus, and guidelines for each occasion, or contact our team directly.",
+    "contactEvent": "Contact Us",
+    "enquireEvent": "View Details"
   },
   "facilitiesSection": {
     "eyebrow": "Facilities & Guidelines",
