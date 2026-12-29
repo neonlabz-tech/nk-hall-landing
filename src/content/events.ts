@@ -24,20 +24,20 @@ export const eventCategories: EventCategory[] = [
   {
     id: "tamil-wedding",
     title: {
-      ta: "தமிழ் திருமணம்",
-      en: "Tamil Wedding",
+      ta: "இந்து திருமணம்",
+      en: "Hindu Wedding",
     },
     description: {
-      ta: "மங்களகரமான தமிழ் திருமணச் சடங்குகள் மற்றும் விருந்துபசாரங்களை சிறப்பாக நடத்துவதற்கான ஏற்பாடுகள்.",
-      en: "Thoughtful space for traditional Tamil wedding rituals, ceremonies, and family receptions.",
+      ta: "மங்களகரமான இந்து திருமணச் சடங்குகள் மற்றும் விருந்துபசாரங்களை சிறப்பாக நடத்துவதற்கான ஏற்பாடுகள்.",
+      en: "Thoughtful space for traditional Hindu wedding rituals, ceremonies, and family receptions.",
     },
     image: {
       src: "/images/events/tamil-wedding.jpg",
       width: 1200,
       height: 800,
       alt: {
-        ta: "தமிழ் திருமண மண்டப மேடை",
-        en: "Traditional Tamil wedding mandapam stage",
+        ta: "இந்து திருமண மண்டப மேடை",
+        en: "Traditional Hindu wedding mandapam stage",
       },
     },
   },

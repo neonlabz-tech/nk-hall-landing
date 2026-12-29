@@ -190,8 +190,8 @@ export const eventBrochures: Record<EventCategoryId, EventBrochureData> = {
   },
 
   "tamil-wedding": {
-    documentTitleTa: "தமிழ் திருமணம்",
-    documentTitleEn: "Tamil Wedding",
+    documentTitleTa: "இந்து திருமணம்",
+    documentTitleEn: "Hindu Wedding",
     durationNote: "முகூர்த்த நேரத்தில் இருந்து 5 மணித்தியாலம் (NK1, NK2)",
     hallServices: [
       "முழுமையான குளிரூட்டப்பட்ட மண்டபம்",
