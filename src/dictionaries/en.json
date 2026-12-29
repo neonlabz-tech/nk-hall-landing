@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "title": "NK Function Hall, Jaffna | NK1 & NK2 Event Venues",
+    "description": "Explore NK1 and NK2 at NK Function Hall in Jaffna and send your wedding or celebration enquiry directly via WhatsApp or email."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "sampleMediaNotice": "Sample media placeholder — official logo and venue photography will be updated before launch",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "optional": "Optional",
+    "required": "Required"
+  },
+  "nav": {
+    "halls": "Halls",
+    "events": "Events",
+    "facilities": "Facilities",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "enquireWhatsApp": "Enquire on WhatsApp",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "switchLanguage": "தமிழ்"
+  },
+  "hero": {
+    "eyebrow": "Jaffna • NK1 & NK2 Halls",
+    "heading": "A Beautiful Hall for\nYour Special Moments",
+    "subheading": "Explore our two halls in Jaffna for weddings, puberty functions, and family milestones, then connect directly with the NK Function Hall team.",
+    "primaryCta": "Enquire About Your Event",
+    "secondaryCta": "Explore Our Halls",
+    "galleryCta": "View Gallery",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video",
+    "sampleVideoBadge": "Sample backdrop — official hero video currently in editing"
+  },
+  "quickEnquiry": {
+    "title": "Quick Event Enquiry",
+    "subtitle": "Select your preferred hall, date, and event type to prefill the enquiry form. Availability is confirmed directly by NK Function Hall.",
+    "hallLabel": "Preferred hall",
+    "dateLabel": "Preferred event date",
+    "eventLabel": "Event type",
+    "eventPlaceholder": "Select event type",
+    "continueButton": "Continue to Enquiry"
+  },
+  "hallOptions": {
+    "NK1": "NK1 Hall",
+    "NK2": "NK2 Hall",
+    "NOT_SURE": "Not sure"
+  },
+  "introduction": {
+    "eyebrow": "Welcome to NK Function Hall",
+    "heading": "A Welcoming Celebration Venue in Jaffna",
+    "body": "NK Function Hall in Jaffna offers two distinct event spaces, NK1 and NK2, designed to host weddings, cultural ceremonies, and family celebrations. Browse both halls and discuss your plans directly with our team.",
+    "secondaryBody": "Share your preferred date and event details in minutes, and NK staff will follow up personally to guide your arrangements."
+  },
+  "hallsSection": {
+    "eyebrow": "Our Halls",
+    "heading": "Explore NK1 and NK2",
+    "subtitle": "Compare both halls, browse hall-specific photographs, and prefill your enquiry in one step.",
+    "viewGallery": "View Gallery",
+    "enquireHall": "Enquire About This Hall"
+  },
+  "eventsSection": {
+    "eyebrow": "Event Categories",
+    "heading": "Hosting Every Milestone Celebration",
+    "subtitle": "Select any event category below to prefill it directly in the enquiry form.",
+    "enquireEvent": "Enquire for This Event"
+  },
+  "facilitiesSection": {
+    "eyebrow": "Facilities & Guidelines",
+    "heading": "Thoughtful Service & Clear Venue Guidelines",
+    "subtitle": "Verified venue information with direct, transparent communication from our team.",
+    "guidelinesHeading": "Event & Hall Guidelines (Preserved in Tamil)"
+  },
+  "gallerySection": {
+    "eyebrow": "Photo Gallery",
+    "heading": "Hall-Specific Galleries",
+    "subtitle": "Switch between NK1 and NK2 tabs to explore each hall. Select any photo to open the lightbox view.",
+    "placeholderNote": "",
+    "openImage": "Open full-size image"
+  },
+  "processSection": {
+    "eyebrow": "How Enquiries Work",
+    "heading": "Simple, Direct Event Enquiries",
+    "subtitle": "Reach NK Function Hall in three clear steps.",
+    "steps": [
+      {
+        "title": "Choose your preferred hall & date",
+        "description": "Select NK1, NK2, or Not sure, pick your preferred date, and enter your contact details."
+      },
+      {
+        "title": "Open WhatsApp & press Send (or send via email)",
+        "description": "Review your prepared message inside WhatsApp and press Send. You can also send the enquiry via email."
+      },
+      {
+        "title": "NK reviews and contacts you directly",
+        "description": "Our staff review your event requirements and reach out directly regarding availability and next steps."
+      }
+    ],
+    "notice": "Booking confirmation happens directly with NK Function Hall."
+  },
+  "enquiryForm": {
+    "eyebrow": "Event Enquiry",
+    "heading": "Send Your Event Enquiry",
+    "subtitle": "Your details are prepared into a WhatsApp message addressed to NK Function Hall. Remember to press Send inside WhatsApp.",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Enter your full name",
+    "phoneLabel": "Contact number with country code",
+    "phonePlaceholder": "e.g. +94 77 123 4567",
+    "hallLabel": "Preferred hall",
+    "eventTypeLabel": "Event type",
+    "eventTypePlaceholder": "Select event type",
+    "eventDateLabel": "Preferred event date",
+    "guestCountLabel": "Approximate guest count",
+    "guestCountPlaceholder": "e.g. 250",
+    "messageLabel": "Additional message",
+    "messagePlaceholder": "Share preferred timing, catering questions, or special requests",
+    "privacyNote": "Enquiry details are not saved to a database or admin dashboard. No online payment or identity documents are requested here.",
+    "submitWhatsApp": "Continue to WhatsApp",
+    "submitEmail": "Send via Email",
+    "sendingEmail": "Sending email...",
+    "whatsappHandoffTitle": "Your WhatsApp message is ready",
+    "whatsappHandoffBody": "Please review your message in WhatsApp and press Send. Opening WhatsApp does not send it automatically, and submitting an enquiry does not confirm a booking.",
+    "whatsappUnavailableTitle": "WhatsApp number pending verification",
+    "whatsappUnavailableBody": "NK Function Hall's verified WhatsApp number has not been configured yet. You can copy the prepared message below or send your enquiry via email.",
+    "retryWhatsApp": "Open WhatsApp Again",
+    "copyMessage": "Copy Message",
+    "copiedMessage": "Message Copied!",
+    "previewHeading": "Prepared Message Preview",
+    "emailSentTitle": "Email enquiry dispatched",
+    "emailSentBody": "Your enquiry details have been emailed to NK Function Hall. This does not hold a date or confirm a booking; NK staff will contact you directly.",
+    "emailUnavailableTitle": "Email service not yet configured",
+    "emailErrorTitle": "Unable to send email",
+    "errors": {
+      "fullNameRequired": "Please enter your full name.",
+      "fullNameTooLong": "Full name must be 100 characters or fewer.",
+      "phoneRequired": "Please enter your contact number.",
+      "phoneInvalid": "Please enter a valid contact number including your country code.",
+      "hallRequired": "Please select a preferred hall option.",
+      "eventTypeRequired": "Please select an event type.",
+      "eventDateRequired": "Please select your preferred event date.",
+      "eventDatePast": "Please select today or an upcoming date.",
+      "guestCountInvalid": "Approximate guest count must be a positive whole number.",
+      "messageTooLong": "Additional message must be 1000 characters or fewer."
+    }
+  },
+  "faqSection": {
+    "eyebrow": "Frequently Asked Questions",
+    "heading": "Helpful Answers Before You Enquire",
+    "subtitle": "Clear, factual information about enquiries, hall photos, and direct follow-up."
+  },
+  "contactSection": {
+    "eyebrow": "Contact & Location",
+    "heading": "NK Function Hall, Jaffna",
+    "subtitle": "Reach out directly using our verified venue contacts.",
+    "whatsappLabel": "WhatsApp Enquiries",
+    "phoneLabel": "Telephone",
+    "secondaryPhoneLabel": "Secondary Telephone",
+    "emailLabel": "Email",
+    "addressLabel": "Venue Address",
+    "pendingVerification": "Verified contact details will be published before launch",
+    "openMap": "Open in Google Maps",
+    "mapPlaceholder": "The interactive venue map for Jaffna will appear here once the verified Google Maps link is configured.",
+    "startEnquiry": "Go to Enquiry Form"
+  },
+  "footer": {
+    "tagline": "NK1 & NK2 celebration halls in Jaffna.",
+    "navigationHeading": "Navigation",
+    "contactHeading": "Contact",
+    "privacyHeading": "Privacy & Data Flow",
+    "privacyText": "Public enquiry details are not stored in a database on this website. Details are only shared with NK Function Hall when you press Send in WhatsApp or submit an email enquiry.",
+    "copyright": "NK Function Hall, Jaffna. All rights reserved."
+  },
+  "mobileBar": {
+    "call": "Call",
+    "enquire": "Enquire"
+  }
+}
