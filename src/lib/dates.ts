@@ -14,6 +14,19 @@ export function getVenueTodayIsoDate(now: Date = new Date()): string {
 }
 
 /**
+ * Returns current local time (HH:MM in 24-hour format) in the venue's local timezone (Asia/Colombo).
+ */
+export function getVenueCurrentTime(now: Date = new Date()): string {
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: siteConfig.venueTimeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+  return formatter.format(now);
+}
+
+/**
  * Checks whether an ISO date string (YYYY-MM-DD) is strictly before the venue's local today date.
  */
 export function isPastVenueDate(isoDate: string, now: Date = new Date()): boolean {
