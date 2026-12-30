@@ -4,11 +4,11 @@ export const eventCategories: EventCategory[] = [
   {
     id: "puberty-function",
     title: {
-      ta: "சாமத்திய சடங்கு",
+      ta: "பூப்புனித நீராட்டு விழா",
       en: "Puberty Function",
     },
     description: {
-      ta: "பாரம்பரிய முறைப்படி குடும்பத்தினர் மற்றும் உறவினர்களுடன் கொண்டாடும் இனிய நிகழ்வுகளுக்கு ஏற்ற அரங்கம்.",
+      ta: "பாரம்பரிய முறைப்படி குடும்பத்தினர் மற்றும் உறவினர்களுடன் கொண்டாடும் பூப்புனித நீராட்டு விழாவிற்கு ஏற்ற அரங்கம்.",
       en: "A warm, dignified venue for traditional puberty ceremonies with family and relatives.",
     },
     image: {
@@ -16,7 +16,7 @@ export const eventCategories: EventCategory[] = [
       width: 1200,
       height: 800,
       alt: {
-        ta: "சாமத்திய சடங்கு நிகழ்வு அரங்கம்",
+        ta: "பூப்புனித நீராட்டு விழா அரங்கம்",
         en: "Puberty function celebration venue",
       },
     },
@@ -24,20 +24,20 @@ export const eventCategories: EventCategory[] = [
   {
     id: "tamil-wedding",
     title: {
-      ta: "தமிழ் திருமணம்",
-      en: "Tamil Wedding",
+      ta: "இந்து திருமணம்",
+      en: "Hindu Wedding",
     },
     description: {
-      ta: "மங்களகரமான தமிழ் திருமணச் சடங்குகள் மற்றும் விருந்துபசாரங்களை சிறப்பாக நடத்துவதற்கான ஏற்பாடுகள்.",
-      en: "Thoughtful space for traditional Tamil wedding rituals, ceremonies, and family receptions.",
+      ta: "மங்களகரமான இந்து திருமணச் சடங்குகள் மற்றும் விருந்துபசாரங்களை சிறப்பாக நடத்துவதற்கான ஏற்பாடுகள்.",
+      en: "Thoughtful space for traditional Hindu wedding rituals, ceremonies, and family receptions.",
     },
     image: {
       src: "/images/events/tamil-wedding.jpg",
       width: 1200,
       height: 800,
       alt: {
-        ta: "தமிழ் திருமண மண்டப மேடை",
-        en: "Traditional Tamil wedding mandapam stage",
+        ta: "இந்து திருமண மண்டப மேடை",
+        en: "Traditional Hindu wedding mandapam stage",
       },
     },
   },
@@ -148,8 +148,8 @@ export const eventCategories: EventCategory[] = [
       en: "Special Events",
     },
     description: {
-      ta: "குடும்ப ஒன்றுகூடல்கள், பாராட்டு விழாக்கள் மற்றும் பிற விசேஷ நிகழ்வுகளுக்கான ஏற்பாடுகள்.",
-      en: "Flexible venue options for anniversaries, family reunions, and bespoke special occasions.",
+      ta: "குறிப்பிட்ட சமூக, தொண்டு நிறுவன (NGO) மற்றும் பொதுநல நிகழ்வுகளுக்கு NK நிர்வாகத்தின் ஒப்புதலுடன் ஆண்டுக்கு ஒருசில நிகழ்வுகளுக்கு மண்டப வசதி மட்டும் (உணவின்றி) இலவசமாக வழங்கப்படும்.",
+      en: "For selected community, NGO, and charitable events, NK management may grant complimentary hall-only access (excluding catering) upon review and approval.",
     },
     image: {
       src: "/images/halls/nk2/nk2-main.jpg",

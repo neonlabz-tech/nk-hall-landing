@@ -1,13 +1,16 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { useEnquiryContext } from "@/components/enquiry/enquiry-provider";
+import { EventBrochureDialog } from "@/components/events/event-brochure-dialog";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { eventCategories } from "@/content/events";
 import type { Dictionary } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/i18n";
+import type { EventCategoryId } from "@/types/event";
 import type { Locale } from "@/types/hall";
 
 export interface EventsSectionProps {
@@ -17,6 +20,8 @@ export interface EventsSectionProps {
 
 export function EventsSection({ locale, eventsSection }: EventsSectionProps) {
   const { applyPrefill } = useEnquiryContext();
+  const [activeBrochureEventId, setActiveBrochureEventId] =
+    React.useState<EventCategoryId | null>(null);
 
   return (
     <section id="events" className="py-16 sm:py-20">
@@ -39,7 +44,7 @@ export function EventsSection({ locale, eventsSection }: EventsSectionProps) {
                   alt={pickLocalized(category.image.alt, locale)}
                   width={category.image.width}
                   height={category.image.height}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -51,22 +56,40 @@ export function EventsSection({ locale, eventsSection }: EventsSectionProps) {
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-ink-700">
                   {pickLocalized(category.description, locale)}
                 </p>
-                <div className="mt-5">
+                <div className="mt-5 flex flex-col gap-2.5">
                   <Button
-                    variant="outline"
+                    variant="primary"
                     size="sm"
-                    className="w-full"
+                    className="w-full whitespace-nowrap text-sm"
                     onClick={() => applyPrefill({ eventType: category.id })}
                   >
-                    <span>{eventsSection.enquireEvent}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span>{eventsSection.contactEvent}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </Button>
+                  {category.id !== "special-events" ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full whitespace-nowrap text-sm"
+                      onClick={() => setActiveBrochureEventId(category.id)}
+                    >
+                      <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{eventsSection.enquireEvent}</span>
+                    </Button>
+                  ) : null}
                 </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      <EventBrochureDialog
+        eventId={activeBrochureEventId}
+        locale={locale}
+        onClose={() => setActiveBrochureEventId(null)}
+        onContactEvent={(selectedId) => applyPrefill({ eventType: selectedId })}
+      />
     </section>
   );
 }
