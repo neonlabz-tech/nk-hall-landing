@@ -3,11 +3,17 @@ import type { PreferredHallOption } from "./hall";
 
 export interface EnquiryFormValues {
   fullName: string;
+  address: string;
   phone: string;
+  phone2: string;
   hall: PreferredHallOption;
   eventType: EventCategoryId | "";
   eventDate: string;
   guestCount: string;
+  contactedDate: string;
+  contactedTime: string;
+  decisionDate: string;
+  decisionTime: string;
   message: string;
 }
 
