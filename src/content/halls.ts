@@ -16,7 +16,7 @@ export const halls: HallInfo[] = [
       en: "A refined celebration space for family and community gatherings",
     },
     description: {
-      ta: "யாழ்ப்பாணத்தில் அமைந்துள்ள NK1 மண்டபம், திருமணங்கள், சாமத்திய சடங்குகள் மற்றும் குடும்ப விழாக்களை இனிமையாக நடத்த வடிவமைக்கப்பட்டுள்ளது. மண்டபத்தின் விவரங்களை எமது குழுவுடன் நேரடியாக ஆலோசிக்கலாம்.",
+      ta: "யாழ்ப்பாணத்தில் அமைந்துள்ள NK1 மண்டபம், திருமணங்கள், பூப்புனித நீராட்டு விழாக்கள் மற்றும் குடும்ப விழாக்களை இனிமையாக நடத்த வடிவமைக்கப்பட்டுள்ளது. மண்டபத்தின் விவரங்களை எமது குழுவுடன் நேரடியாக ஆலோசிக்கலாம்.",
       en: "Located in Jaffna, NK1 Hall is designed for weddings, puberty functions, and memorable family celebrations. Speak directly with our team to discuss hall arrangements and your event plan.",
     },
     coverImage: {

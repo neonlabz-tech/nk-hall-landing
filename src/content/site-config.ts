@@ -27,7 +27,7 @@ export const siteConfig = {
     /**
      * Replace with the official approved logo file when ready (e.g. "/images/branding/nk-logo.png").
      */
-    logoSrc: "/images/branding/nk-logo-sample.svg?v=2",
+    logoSrc: "/images/branding/nk-logo.png",
   },
   siteUrl: normalizeEnvString(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://nkfunctionhall.example",
   venueTimeZone: "Asia/Colombo",
