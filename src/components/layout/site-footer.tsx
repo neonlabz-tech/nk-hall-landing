@@ -26,7 +26,7 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
                 alt="NK Function Hall"
                 width={165}
                 height={48}
-                className="h-10 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <p className="text-sm leading-relaxed text-ivory-200/85">{footer.tagline}</p>
