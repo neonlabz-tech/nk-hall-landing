@@ -30,7 +30,9 @@ export async function POST(request: Request) {
 
   const values: EnquiryFormValues = {
     fullName: typeof body.enquiry?.fullName === "string" ? body.enquiry.fullName : "",
+    address: typeof body.enquiry?.address === "string" ? body.enquiry.address : "",
     phone: typeof body.enquiry?.phone === "string" ? body.enquiry.phone : "",
+    phone2: typeof body.enquiry?.phone2 === "string" ? body.enquiry.phone2 : "",
     hall:
       body.enquiry?.hall === "NK1" ||
       body.enquiry?.hall === "NK2" ||
@@ -40,6 +42,10 @@ export async function POST(request: Request) {
     eventType: typeof body.enquiry?.eventType === "string" ? body.enquiry.eventType : "",
     eventDate: typeof body.enquiry?.eventDate === "string" ? body.enquiry.eventDate : "",
     guestCount: typeof body.enquiry?.guestCount === "string" ? body.enquiry.guestCount : "",
+    contactedDate: typeof body.enquiry?.contactedDate === "string" ? body.enquiry.contactedDate : "",
+    contactedTime: typeof body.enquiry?.contactedTime === "string" ? body.enquiry.contactedTime : "",
+    decisionDate: typeof body.enquiry?.decisionDate === "string" ? body.enquiry.decisionDate : "",
+    decisionTime: typeof body.enquiry?.decisionTime === "string" ? body.enquiry.decisionTime : "",
     message: typeof body.enquiry?.message === "string" ? body.enquiry.message : "",
   };
 

@@ -59,7 +59,7 @@ export default async function LandingPage({
       <EnquiryProcessSection processSection={dictionary.processSection} />
 
       <section id="enquiry" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dictionary.enquiryForm.eyebrow}
             heading={dictionary.enquiryForm.heading}

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { eventCategories } from "@/content/events";
+import { getVenueCurrentTime, getVenueTodayIsoDate } from "@/lib/dates";
 import type { EventCategoryId } from "@/types/event";
 import type { EnquiryFormValues, EnquiryPrefill } from "@/types/enquiry";
 import type { HallId, PreferredHallOption } from "@/types/hall";
@@ -17,11 +18,17 @@ interface EnquiryContextValue {
 
 const initialValues: EnquiryFormValues = {
   fullName: "",
+  address: "",
   phone: "",
-  hall: "NOT_SURE",
+  phone2: "",
+  hall: "NK1",
   eventType: "",
   eventDate: "",
   guestCount: "",
+  contactedDate: "",
+  contactedTime: "",
+  decisionDate: "",
+  decisionTime: "",
   message: "",
 };
 
@@ -34,7 +41,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   const [values, setValues] = React.useState<EnquiryFormValues>(initialValues);
   const [activeGalleryHall, setActiveGalleryHall] = React.useState<HallId>("NK1");
 
-  // Read non-personal query params after locale switching (hall, eventType, eventDate only)
+  // Auto-fill Sri Lanka contacted date/time & read non-personal query params on mount
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const hallParam = params.get("hall") as PreferredHallOption | null;
@@ -43,6 +50,8 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
 
     setValues((prev) => ({
       ...prev,
+      contactedDate: prev.contactedDate || getVenueTodayIsoDate(),
+      contactedTime: prev.contactedTime || getVenueCurrentTime(),
       hall: hallParam && VALID_HALLS.has(hallParam) ? hallParam : prev.hall,
       eventType:
         eventParam && VALID_EVENTS.has(eventParam)
