@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+// import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { brochureMeta, eventBrochures } from "@/content/event-brochures";
 import { siteConfig } from "@/content/site-config";
 import type { EventCategoryId } from "@/types/event";
@@ -27,6 +27,7 @@ export interface EventBrochureDialogProps {
   onContactEvent: (eventId: EventCategoryId) => void;
 }
 
+/*
 function buildWhatsAppShareText(eventId: EventCategoryId, pageUrl: string): string {
   const data = eventBrochures[eventId];
   const topServices = data.hallServices.slice(0, 4).map((s) => `• ${s}`).join("\n");
@@ -41,6 +42,7 @@ function buildWhatsAppShareText(eventId: EventCategoryId, pageUrl: string): stri
     `முழு விவரங்கள் & உணவுப்பட்டியல்: ${pageUrl}`,
   ].join("\n");
 }
+*/
 
 export function EventBrochureDialog({
   eventId,
@@ -143,10 +145,10 @@ export function EventBrochureDialog({
         pdf.setPage(pageIndex);
         pdf.setDrawColor(230, 218, 200);
         pdf.setLineWidth(0.35);
-        pdf.roundedRect(7, 7, 196, 283, 2.5, 2.5);
+        pdf.roundedRect(7, 7, 196, 282, 2.5, 2.5);
         pdf.setFontSize(8.5);
         pdf.setTextColor(125, 110, 118);
-        pdf.text(`${pageIndex} / ${totalPages}`, pageWidthMm - 12, pageHeightMm - 5.5, {
+        pdf.text(`${pageIndex} / ${totalPages}`, pageWidthMm - 10, pageHeightMm - 3.5, {
           align: "right",
         });
       }
@@ -159,12 +161,14 @@ export function EventBrochureDialog({
     }
   }
 
+  /*
   function handleShareWhatsApp() {
     if (!eventId) return;
     const shareText = buildWhatsAppShareText(eventId, window.location.href);
     const url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
+  */
 
   const stickyActionBar = (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold-500/30 bg-ivory-100 p-2.5">
@@ -190,10 +194,10 @@ export function EventBrochureDialog({
                 : "Download PDF"}
           </span>
         </Button>
-        <Button variant="outline" size="sm" onClick={handleShareWhatsApp}>
+        {/* <Button variant="outline" size="sm" onClick={handleShareWhatsApp}>
           <WhatsAppIcon className="h-4 w-4 shrink-0 text-emerald-700" />
           <span>{locale === "ta" ? "WhatsApp-ல் பகிர்" : "Share on WhatsApp"}</span>
-        </Button>
+        </Button> */}
       </div>
 
       <Button
@@ -234,7 +238,7 @@ export function EventBrochureDialog({
                 width={220}
                 height={52}
                 unoptimized
-                className="h-11 w-auto"
+                className="h-14 w-auto"
               />
             </div>
             <div className="space-y-0.5 text-xs text-ink-700 sm:text-right">
@@ -308,14 +312,14 @@ export function EventBrochureDialog({
                   </h4>
                   <ul
                     className={[
-                      "mt-2.5 list-disc pl-5 text-sm text-ink-700",
+                      "mt-2.5 list-disc pl-5 text-sm text-ink-700 space-y-1.5",
                       !hasBothItemBoxes && brochure.itemsToBring.items.length >= 4
-                        ? "grid gap-x-8 gap-y-1.5 sm:grid-cols-2"
-                        : "space-y-1.5",
+                        ? "sm:columns-2 sm:gap-x-8"
+                        : "",
                     ].join(" ")}
                   >
                     {brochure.itemsToBring.items.map((item, idx) => (
-                      <li key={idx}>{item}</li>
+                      <li key={idx} className="break-inside-avoid">{item}</li>
                     ))}
                   </ul>
                 </section>
@@ -337,14 +341,14 @@ export function EventBrochureDialog({
                   </h5>
                   <ul
                     className={[
-                      "mt-2 list-disc pl-5 text-xs leading-relaxed text-ink-700 sm:text-sm",
+                      "mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-700 sm:text-sm",
                       brochure.menuSections[0].items.length >= 6
-                        ? "grid gap-x-6 gap-y-1 sm:grid-cols-2"
-                        : "space-y-1",
+                        ? "sm:columns-2 sm:gap-x-6"
+                        : "",
                     ].join(" ")}
                   >
                     {brochure.menuSections[0].items.map((item, itemIdx) => (
-                      <li key={itemIdx}>{item}</li>
+                      <li key={itemIdx} className="break-inside-avoid">{item}</li>
                     ))}
                   </ul>
                 </div>
@@ -353,7 +357,7 @@ export function EventBrochureDialog({
 
             {brochure.menuSections.length > 1 ? (
               <div
-                data-pdf-block="true"
+                data-pdf-block={brochure.menuSections.length === 3 ? "true" : undefined}
                 className={
                   brochure.menuSections.length === 3
                     ? "grid gap-3 bg-white md:grid-cols-2"
@@ -363,19 +367,20 @@ export function EventBrochureDialog({
                 {brochure.menuSections.slice(1).map((menuSec, idx) => (
                   <div
                     key={idx}
+                    data-pdf-block={brochure.menuSections.length !== 3 ? "true" : undefined}
                     className="rounded-xl border border-ivory-300 bg-ivory-50 p-3.5"
                   >
                     <h5 className="text-sm font-bold text-gold-600">{menuSec.title}</h5>
                     <ul
                       className={[
-                        "mt-2 list-disc pl-5 text-xs leading-relaxed text-ink-700 sm:text-sm",
+                        "mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-ink-700 sm:text-sm",
                         menuSec.items.length >= 6
-                          ? "grid gap-x-6 gap-y-1 sm:grid-cols-2"
-                          : "space-y-1",
+                          ? "sm:columns-2 sm:gap-x-6"
+                          : "",
                       ].join(" ")}
                     >
                       {menuSec.items.map((item, itemIdx) => (
-                        <li key={itemIdx}>{item}</li>
+                        <li key={itemIdx} className="break-inside-avoid">{item}</li>
                       ))}
                     </ul>
                   </div>
@@ -389,9 +394,9 @@ export function EventBrochureDialog({
             <h4 className="border-b border-ivory-300 pb-1.5 font-display text-lg font-bold text-plum-900">
               மண்டப நிபந்தனைகள் &amp; வழிகாட்டுதல்கள்
             </h4>
-            <ul className="mt-2.5 grid list-disc gap-x-6 gap-y-1.5 pl-5 text-xs leading-relaxed text-ink-700 sm:grid-cols-2 sm:text-sm">
+            <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-ink-700 sm:columns-2 sm:gap-x-6 sm:text-sm">
               {brochure.guidelines.map((rule, idx) => (
-                <li key={idx}>{rule}</li>
+                <li key={idx} className="break-inside-avoid">{rule}</li>
               ))}
             </ul>
           </section>

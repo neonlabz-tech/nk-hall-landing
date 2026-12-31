@@ -45,7 +45,7 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
             width={180}
             height={52}
             priority
-            className="h-11 w-auto sm:h-12"
+            className="h-12 w-auto sm:h-14"
           />
         </Link>
 
