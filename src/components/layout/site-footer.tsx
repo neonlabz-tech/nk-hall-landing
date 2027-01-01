@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { siteConfig } from "@/content/site-config";
 import type { Dictionary } from "@/lib/i18n";
-import { pickLocalized } from "@/lib/i18n";
 import type { Locale } from "@/types/hall";
 
 export interface SiteFooterProps {
@@ -16,107 +16,178 @@ export function SiteFooter({ locale, dictionary }: SiteFooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-gold-500/25 bg-plum-950 pb-24 text-ivory-200 md:pb-12">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Link href={`/${locale}`} className="inline-block rounded-lg bg-ivory-50 px-3 py-2">
+    <footer className="relative overflow-hidden border-t border-gold-500/25 bg-plum-950 text-ivory-200">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
+      >
+        <Image
+          src="/images/branding/wedding-watermark.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_30%] opacity-[0.18] invert mix-blend-screen"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-8 pb-5 sm:px-6 lg:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+          <div>
+            <Link
+              href={`/${locale}`}
+              className="-mt-3 inline-flex rounded-lg focus-visible:outline-gold-600"
+            >
               <Image
-                src={siteConfig.brand.logoSrc}
+                src="/images/branding/nk-footer-logo.png"
                 alt="NK Function Hall"
-                width={165}
-                height={48}
-                className="h-12 w-auto"
+                width={1871}
+                height={965}
+                className="h-20 w-auto brightness-0 invert"
               />
             </Link>
-            <p className="text-sm leading-relaxed text-ivory-200/85">{footer.tagline}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ivory-200/85">
+              {footer.tagline}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:col-span-2 lg:contents">
             <div>
-              <LanguageSwitcher currentLocale={locale} label={nav.switchLanguage} compact />
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-gold-200">
+                {footer.exploreHeading}
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-ivory-200/85">
+                <li>
+                  <a href="#halls" className="transition-colors hover:text-gold-200">
+                    {nav.halls}
+                  </a>
+                </li>
+                <li>
+                  <a href="#events" className="transition-colors hover:text-gold-200">
+                    {nav.events}
+                  </a>
+                </li>
+                <li>
+                  <a href="#facilities" className="transition-colors hover:text-gold-200">
+                    {nav.facilities}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-gold-200">
+                {footer.supportHeading}
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-ivory-200/85">
+                <li>
+                  <a href="#enquiry" className="transition-colors hover:text-gold-200">
+                    {footer.bookEnquiryLink}
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="transition-colors hover:text-gold-200">
+                    {footer.faqLink}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="transition-colors hover:text-gold-200">
+                    {nav.contact}
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
 
           <div>
-            <h2 className="font-display text-base font-semibold text-gold-200">
-              {footer.navigationHeading}
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="#halls" className="transition-colors hover:text-gold-200">
-                  {nav.halls}
-                </a>
-              </li>
-              <li>
-                <a href="#events" className="transition-colors hover:text-gold-200">
-                  {nav.events}
-                </a>
-              </li>
-              <li>
-                <a href="#facilities" className="transition-colors hover:text-gold-200">
-                  {nav.facilities}
-                </a>
-              </li>
-              <li>
-                <a href="#gallery" className="transition-colors hover:text-gold-200">
-                  {nav.gallery}
-                </a>
-              </li>
-              <li>
-                <a href="#enquiry" className="transition-colors hover:text-gold-200">
-                  {nav.enquireWhatsApp}
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="transition-colors hover:text-gold-200">
-                  {nav.contact}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-display text-base font-semibold text-gold-200">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-gold-200">
               {footer.contactHeading}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-ivory-200/85">
-              <li>{pickLocalized(siteConfig.contact.address, locale)}</li>
-              {siteConfig.contact.primaryPhone ? (
-                <li>
-                  <a
-                    href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`}
-                    className="underline decoration-gold-500/50 underline-offset-4 hover:text-gold-200"
-                  >
-                    {siteConfig.contact.primaryPhone}
-                  </a>
-                </li>
-              ) : (
-                <li className="text-ivory-200/65">{contactSection.pendingVerification}</li>
-              )}
+            <ul className="mt-3 space-y-2 text-sm text-ivory-200/85">
               {siteConfig.contact.email ? (
                 <li>
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="underline decoration-gold-500/50 underline-offset-4 hover:text-gold-200"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-gold-200"
                   >
-                    {siteConfig.contact.email}
+                    <Mail className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                    <span>{siteConfig.contact.email}</span>
                   </a>
                 </li>
               ) : null}
+              {siteConfig.contact.whatsappNumber ? (
+                <li>
+                  <a
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-gold-200"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold-400" />
+                    <span>+{siteConfig.contact.whatsappNumber}</span>
+                  </a>
+                </li>
+              ) : null}
+              {siteConfig.contact.primaryPhone ? (
+                <li>
+                  <a
+                    href={`tel:${siteConfig.contact.primaryPhone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-gold-200"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                    <span>
+                      {contactSection.phoneLabel}: {siteConfig.contact.primaryPhone}
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              {siteConfig.contact.secondaryPhone ? (
+                <li>
+                  <a
+                    href={`tel:${siteConfig.contact.secondaryPhone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-gold-200"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                    <span>
+                      {contactSection.secondaryPhoneLabel}: {siteConfig.contact.secondaryPhone}
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              {siteConfig.contact.viberNumber ? (
+                <li>
+                  <a
+                    href={`tel:${siteConfig.contact.viberNumber.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-gold-200"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                    <span>
+                      {contactSection.viberLabel}: {siteConfig.contact.viberNumber}
+                    </span>
+                  </a>
+                </li>
+              ) : null}
+              <li className="inline-flex items-start gap-2.5 text-ivory-200/85">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                <span>{siteConfig.contact.address[locale]}</span>
+              </li>
             </ul>
-          </div>
-
-          <div>
-            <h2 className="font-display text-base font-semibold text-gold-200">
-              {footer.privacyHeading}
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ivory-200/80">
-              {footer.privacyText}
-            </p>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-ivory-200/15 pt-6 text-xs text-ivory-200/70 sm:flex sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-ivory-200/15 pt-4 text-xs text-ivory-200/70 sm:flex-row">
           <p>
             © {year} {footer.copyright}
+          </p>
+          <p>
+            {footer.developedByLabel}{" "}
+            <a
+              href="https://www.theneonlabz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold-200 underline-offset-4 transition-colors hover:text-ivory-50 hover:underline"
+            >
+              {footer.developerName}
+            </a>
           </p>
         </div>
       </div>

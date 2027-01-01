@@ -13,8 +13,8 @@ export const eventCategories: EventCategory[] = [
     },
     image: {
       src: "/images/halls/nk1/nk1-main.jpg",
-      width: 1200,
-      height: 800,
+      width: 2000,
+      height: 1125,
       alt: {
         ta: "பூப்புனித நீராட்டு விழா அரங்கம்",
         en: "Puberty function celebration venue",
@@ -32,9 +32,9 @@ export const eventCategories: EventCategory[] = [
       en: "Thoughtful space for traditional Hindu wedding rituals, ceremonies, and family receptions.",
     },
     image: {
-      src: "/images/events/tamil-wedding.jpg",
-      width: 1200,
-      height: 800,
+      src: "/images/enhanced/nk-enhanced-01.jpg",
+      width: 2688,
+      height: 1512,
       alt: {
         ta: "இந்து திருமண மண்டப மேடை",
         en: "Traditional Hindu wedding mandapam stage",
@@ -52,9 +52,9 @@ export const eventCategories: EventCategory[] = [
       en: "An inviting setting for Christian wedding receptions, fellowship, and celebratory dining.",
     },
     image: {
-      src: "/images/events/christian-wedding.jpg",
-      width: 1200,
-      height: 800,
+      src: "/images/enhanced/nk-enhanced-08.jpg",
+      width: 2688,
+      height: 1512,
       alt: {
         ta: "கிறிஸ்தவ திருமண வரவேற்பு மேடை",
         en: "Christian wedding reception stage",
@@ -73,8 +73,8 @@ export const eventCategories: EventCategory[] = [
     },
     image: {
       src: "/images/halls/nk2/nk2-main.jpg",
-      width: 1200,
-      height: 800,
+      width: 2000,
+      height: 1124,
       alt: {
         ta: "திருமணப் பதிவு நிகழ்வு அரங்கம்",
         en: "Wedding registration gathering hall",
@@ -92,9 +92,9 @@ export const eventCategories: EventCategory[] = [
       en: "A joyful gathering space for milestone birthdays and family celebrations of every age.",
     },
     image: {
-      src: "/images/events/celebration-dining.jpg",
-      width: 1200,
-      height: 800,
+      src: "/images/enhanced/nk-enhanced-04.jpg",
+      width: 2688,
+      height: 1512,
       alt: {
         ta: "பிறந்தநாள் கொண்டாட்ட விருந்து அரங்கம்",
         en: "Birthday party banquet celebration",
@@ -112,9 +112,9 @@ export const eventCategories: EventCategory[] = [
       en: "Suitable for community milestones, formal inaugurations, and hosted launch gatherings.",
     },
     image: {
-      src: "/images/branding/hero-poster.jpg",
-      width: 1600,
-      height: 900,
+      src: "/images/enhanced/nk-enhanced-11.jpg",
+      width: 2688,
+      height: 1512,
       alt: {
         ta: "திறப்பு விழா மண்டபம்",
         en: "Opening ceremony event venue",
@@ -133,8 +133,8 @@ export const eventCategories: EventCategory[] = [
     },
     image: {
       src: "/images/halls/nk1/nk1-main.jpg",
-      width: 1200,
-      height: 800,
+      width: 2000,
+      height: 1125,
       alt: {
         ta: "கூட்டங்கள் மற்றும் மாநாடுகள் அரங்கம்",
         en: "Meetings and conferences hall setting",
@@ -153,8 +153,8 @@ export const eventCategories: EventCategory[] = [
     },
     image: {
       src: "/images/halls/nk2/nk2-main.jpg",
-      width: 1200,
-      height: 800,
+      width: 2000,
+      height: 1124,
       alt: {
         ta: "சிறப்பு நிகழ்வுகள் அரங்கம்",
         en: "Special events at NK Function Hall",

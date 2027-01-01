@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { MobileNavigation } from "@/components/layout/mobile-navigation";
-import { getButtonClasses } from "@/components/ui/button";
 import { siteConfig } from "@/content/site-config";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types/hall";
@@ -20,7 +18,6 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
     { href: "#halls", label: nav.halls },
     { href: "#events", label: nav.events },
     { href: "#facilities", label: nav.facilities },
-    { href: "#gallery", label: nav.gallery },
     { href: "#contact", label: nav.contact },
   ];
 
@@ -63,10 +60,6 @@ export function SiteHeader({ locale, dictionary }: SiteHeaderProps) {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher currentLocale={locale} label={nav.switchLanguage} />
-          <a href="#enquiry" className={getButtonClasses("primary", "sm")}>
-            <WhatsAppIcon className="h-4 w-4 shrink-0" />
-            <span>{nav.enquireWhatsApp}</span>
-          </a>
         </div>
 
         <MobileNavigation locale={locale} nav={nav} />

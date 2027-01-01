@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { ArrowRight, Images } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getButtonClasses } from "@/components/ui/button";
-import { siteConfig } from "@/content/site-config";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/types/hall";
 
@@ -13,11 +12,20 @@ export interface HeroSectionProps {
   hero: Dictionary["hero"];
 }
 
+const HERO_ORIGINAL_IMAGES = [
+  "/images/halls/nk1/nk1-main.jpg",
+  "/images/halls/nk2/nk2-main.jpg",
+  "/images/enhanced/nk-enhanced-01.jpg",
+  "/images/enhanced/nk-enhanced-08.jpg",
+  "/images/enhanced/nk-enhanced-05.jpg",
+  "/images/enhanced/nk-enhanced-10.jpg",
+  "/images/enhanced/nk-enhanced-12.jpg",
+] as const;
+
 export function HeroSection({ locale, hero }: HeroSectionProps) {
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
-  const [videoFailed, setVideoFailed] = React.useState(false);
+  const [activeSlide, setActiveSlide] = React.useState(0);
 
-  const hasVideo = Boolean(siteConfig.media.heroVideoSrc) && !prefersReducedMotion && !videoFailed;
   const isEnglish = locale === "en";
 
   React.useEffect(() => {
@@ -31,38 +39,34 @@ export function HeroSection({ locale, hero }: HeroSectionProps) {
     return () => mediaQuery.removeEventListener("change", listener);
   }, []);
 
+  React.useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_ORIGINAL_IMAGES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
   return (
     <section
       aria-label={hero.heading.replace("\n", " ")}
       className="relative isolate flex min-h-[clamp(28rem,calc(100svh-4.75rem),54rem)] items-center overflow-hidden bg-plum-950 text-ivory-50"
     >
-      {/* Background media layer */}
+      {/* Background media layer — original NK Function Hall photography */}
       <div className="absolute inset-0 -z-10">
-        {hasVideo && siteConfig.media.heroVideoSrc ? (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={siteConfig.media.heroPosterSrc}
-            onError={() => setVideoFailed(true)}
-            className="h-full w-full object-cover"
-          >
-            {siteConfig.media.heroVideoWebmSrc ? (
-              <source src={siteConfig.media.heroVideoWebmSrc} type="video/webm" />
-            ) : null}
-            <source src={siteConfig.media.heroVideoSrc} type="video/mp4" />
-          </video>
-        ) : (
+        {HERO_ORIGINAL_IMAGES.map((src, idx) => (
           <Image
-            src={siteConfig.media.heroPosterSrc}
+            key={src}
+            src={src}
             alt="NK Function Hall Jaffna"
             fill
-            priority
+            priority={idx === 0}
             sizes="100vw"
-            className="object-cover"
+            className={`object-cover transition-opacity duration-1000 ease-in-out ${
+              idx === activeSlide ? "opacity-100" : "opacity-0"
+            }`}
           />
-        )}
+        ))}
         <div className="absolute inset-0 bg-gradient-to-b from-plum-950/75 via-plum-950/65 to-plum-950/90" />
       </div>
 
@@ -78,7 +82,7 @@ export function HeroSection({ locale, hero }: HeroSectionProps) {
             {hero.heading}
           </h1>
 
-          <p className="mt-4 max-w-2xl text-[clamp(0.95rem,1.2vw,1.18rem)] leading-relaxed text-ivory-200/90">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ivory-200/90 sm:mt-4 sm:text-base lg:text-lg">
             {hero.subheading}
           </p>
 
@@ -102,13 +106,6 @@ export function HeroSection({ locale, hero }: HeroSectionProps) {
               }
             >
               <span>{hero.secondaryCta}</span>
-            </a>
-            <a
-              href="#gallery"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-gold-200 transition-colors hover:text-ivory-50"
-            >
-              <Images className="h-4 w-4" aria-hidden="true" />
-              <span>{hero.galleryCta}</span>
             </a>
           </div>
         </div>

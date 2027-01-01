@@ -1,4 +1,4 @@
-import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { getButtonClasses } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -26,15 +26,15 @@ export function ContactSection({ locale, contactSection }: ContactSectionProps) 
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           <div className="space-y-5 rounded-2xl border border-ivory-300 bg-ivory-50 p-6 shadow-xs sm:p-8">
-            <div className="flex items-start gap-3.5">
-              <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-plum-100 text-plum-800">
-                <WhatsAppIcon className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-plum-900">
-                  {contactSection.whatsappLabel}
-                </h3>
-                {contact.whatsappNumber ? (
+            {contact.whatsappNumber ? (
+              <div className="flex items-start gap-3.5">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-plum-100 text-plum-800">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-plum-900">
+                    {contactSection.whatsappLabel}
+                  </h3>
                   <a
                     href={`https://wa.me/${contact.whatsappNumber}`}
                     target="_blank"
@@ -43,11 +43,9 @@ export function ContactSection({ locale, contactSection }: ContactSectionProps) 
                   >
                     +{contact.whatsappNumber}
                   </a>
-                ) : (
-                  <p className="mt-1 text-sm text-ink-500">{contactSection.pendingVerification}</p>
-                )}
+                </div>
               </div>
-            </div>
+            ) : null}
 
             <div className="flex items-start gap-3.5">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-plum-100 text-plum-800">
@@ -84,6 +82,25 @@ export function ContactSection({ locale, contactSection }: ContactSectionProps) 
                     className="mt-1 inline-block text-base font-medium text-plum-800 underline decoration-gold-500 underline-offset-4 hover:text-plum-950"
                   >
                     {contact.secondaryPhone}
+                  </a>
+                </div>
+              </div>
+            ) : null}
+
+            {contact.viberNumber ? (
+              <div className="flex items-start gap-3.5">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-plum-100 text-plum-800">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-plum-900">
+                    {contactSection.viberLabel}
+                  </h3>
+                  <a
+                    href={`tel:${contact.viberNumber.replace(/\s+/g, "")}`}
+                    className="mt-1 inline-block text-base font-medium text-plum-800 underline decoration-gold-500 underline-offset-4 hover:text-plum-950"
+                  >
+                    {contact.viberNumber}
                   </a>
                 </div>
               </div>

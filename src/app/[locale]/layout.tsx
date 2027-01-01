@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Arima, Hind_Madurai } from "next/font/google";
 import { notFound } from "next/navigation";
 import { EnquiryProvider } from "@/components/enquiry/enquiry-provider";
-import { MobileContactBar } from "@/components/layout/mobile-contact-bar";
+import { FloatingWhatsAppButton } from "@/components/layout/floating-whatsapp-button";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WeddingWatermarkBackdrop } from "@/components/layout/wedding-watermark-backdrop";
@@ -29,7 +29,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#4A1533",
+  themeColor: "#330002",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -107,11 +107,11 @@ export default async function LocaleLayout({
       <body className="relative min-h-screen bg-ivory-100 text-ink-900 antialiased">
         <WeddingWatermarkBackdrop />
         <EnquiryProvider>
-          <div className="relative z-10">
+          <div className="relative z-10 flex min-h-screen flex-col">
             <SiteHeader locale={locale} dictionary={dictionary} />
-            <main id="main-content">{children}</main>
+            <main id="main-content" className="flex-1">{children}</main>
             <SiteFooter locale={locale} dictionary={dictionary} />
-            <MobileContactBar labels={dictionary.mobileBar} />
+            <FloatingWhatsAppButton label={dictionary.nav.enquireWhatsApp} />
           </div>
         </EnquiryProvider>
       </body>
