@@ -1,5 +1,6 @@
 import { Accordion } from "@/components/ui/accordion";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { tamilGuidelinePanels } from "@/content/facilities";
 import { faqs } from "@/content/faqs";
 import type { Dictionary } from "@/lib/i18n";
 import { pickLocalized } from "@/lib/i18n";
@@ -11,11 +12,25 @@ export interface FaqSectionProps {
 }
 
 export function FaqSection({ locale, faqSection }: FaqSectionProps) {
-  const items = faqs.map((faq) => ({
-    id: faq.id,
-    title: pickLocalized(faq.question, locale),
-    content: <p>{pickLocalized(faq.answer, locale)}</p>,
-  }));
+  const items = [
+    ...faqs.map((faq) => ({
+      id: faq.id,
+      title: pickLocalized(faq.question, locale),
+      content: <p>{pickLocalized(faq.answer, locale)}</p>,
+    })),
+    ...tamilGuidelinePanels.map((panel) => ({
+      id: panel.id,
+      title: locale === "ta" ? panel.titleTa : panel.titleEn,
+      contentLang: "ta",
+      content: (
+        <ul className="list-disc space-y-2 pl-5">
+          {panel.itemsTa.map((line, index) => (
+            <li key={index}>{line}</li>
+          ))}
+        </ul>
+      ),
+    })),
+  ];
 
   return (
     <section id="faq" className="border-y border-ivory-300/70 bg-ivory-200/35 py-16 sm:py-20">

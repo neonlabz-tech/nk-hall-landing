@@ -36,22 +36,28 @@ export const siteConfig = {
      * Place your final edited silent hall video at `public/videos/hero-hall.mp4`
      * and set `heroVideoSrc: "/videos/hero-hall.mp4"`.
      */
-    heroVideoSrc: "/videos/hero-hall.mp4?v=2" as string | null,
+    heroVideoSrc: null as string | null,
     heroVideoWebmSrc: null as string | null,
-    heroPosterSrc: "/images/branding/hero-poster.jpg",
-    introImageSrc: "/images/branding/venue-intro.jpg",
+    heroPosterSrc: "/images/halls/nk1/nk1-main.jpg",
+    introImageSrc: "/images/enhanced/nk-enhanced-10.jpg",
   },
   contact: {
     whatsappNumber: normalizeWhatsAppDigits(process.env.NEXT_PUBLIC_NK_WHATSAPP_NUMBER),
-    primaryPhone: normalizeEnvString(process.env.NEXT_PUBLIC_NK_PRIMARY_PHONE),
-    secondaryPhone: normalizeEnvString(process.env.NEXT_PUBLIC_NK_SECONDARY_PHONE),
-    email: normalizeEnvString(process.env.NEXT_PUBLIC_NK_CONTACT_EMAIL),
+    primaryPhone: normalizeEnvString(process.env.NEXT_PUBLIC_NK_PRIMARY_PHONE) ?? "0770366300",
+    secondaryPhone: normalizeEnvString(process.env.NEXT_PUBLIC_NK_SECONDARY_PHONE) ?? "021 224 2422",
+    viberNumber: "0750375754",
+    email: normalizeEnvString(process.env.NEXT_PUBLIC_NK_CONTACT_EMAIL) ?? "nkfunctionhall@gmail.com",
+    facebookName: "Nk function hall",
     address: {
-      ta: "NK Function Hall, யாழ்ப்பாணம்",
-      en: "NK Function Hall, Jaffna",
+      ta: "Palaly Road, Urelu East, Urelu, Jaffna 40000, Sri Lanka",
+      en: "Palaly Road, Urelu East, Urelu, Jaffna 40000, Sri Lanka",
     } satisfies LocalizedText,
-    addressVerified: false,
-    mapUrl: normalizeEnvString(process.env.NEXT_PUBLIC_NK_MAP_URL),
-    mapEmbedUrl: normalizeEnvString(process.env.NEXT_PUBLIC_NK_MAP_EMBED_URL),
+    addressVerified: true,
+    mapUrl:
+      normalizeEnvString(process.env.NEXT_PUBLIC_NK_MAP_URL) ??
+      "https://www.google.com/maps/search/?api=1&query=Palaly+Road,+Urelu+East,+Urelu,+Jaffna+40000,+Sri+Lanka",
+    mapEmbedUrl:
+      normalizeEnvString(process.env.NEXT_PUBLIC_NK_MAP_EMBED_URL) ??
+      "https://www.google.com/maps?q=Palaly+Road,+Urelu+East,+Urelu,+Jaffna+40000,+Sri+Lanka&output=embed",
   },
 } as const;

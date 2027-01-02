@@ -566,13 +566,13 @@ export function EnquiryForm({ locale, dictionary }: EnquiryFormProps) {
         </div>
       ) : null}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-start">
         <Button
           type="submit"
-          variant="primary"
-          size="lg"
+          variant="whatsapp"
+          size="md"
           disabled={isCheckingLive}
-          className="flex-1"
+          className="w-full sm:w-auto"
         >
           {isCheckingLive ? (
             <Loader2 className="h-5 w-5 shrink-0 animate-spin" aria-hidden="true" />
@@ -585,10 +585,10 @@ export function EnquiryForm({ locale, dictionary }: EnquiryFormProps) {
         <Button
           type="button"
           variant="outline"
-          size="lg"
+          size="md"
           onClick={() => void handleEmailSubmit()}
           disabled={emailState.status === "sending" || isCheckingLive}
-          className="flex-1"
+          className="w-full sm:w-auto"
         >
           <Mail className="h-5 w-5" aria-hidden="true" />
           <span>

@@ -1,6 +1,6 @@
 import * as React from "react";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "whatsapp";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -9,9 +9,11 @@ const variantClasses: Record<ButtonVariant, string> = {
   secondary:
     "bg-gold-500 text-plum-950 hover:bg-gold-400 active:bg-gold-600 border border-gold-500 shadow-xs",
   outline:
-    "bg-transparent text-plum-800 hover:bg-plum-50 border border-plum-800/30 hover:border-plum-800",
+    "bg-transparent text-plum-800 hover:bg-plum-800/10 border border-plum-800/35 hover:border-plum-800",
   ghost:
     "bg-transparent text-ink-900 hover:bg-ivory-200/80 border border-transparent",
+  whatsapp:
+    "bg-[#1DAA4E] text-white hover:bg-[#178E41] active:bg-[#127334] border border-[#1DAA4E] shadow-xs",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

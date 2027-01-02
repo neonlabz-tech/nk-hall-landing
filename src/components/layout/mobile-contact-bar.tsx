@@ -24,9 +24,9 @@ export function MobileContactBar({ labels }: MobileContactBarProps) {
         </a>
         <a
           href="#enquiry"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-plum-800 px-4 py-2 text-sm font-semibold text-ivory-50 transition-colors hover:bg-plum-900"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#1DAA4E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#178E41]"
         >
-          <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold-200" />
+          <WhatsAppIcon className="h-4 w-4 shrink-0 text-white" />
           <span>{labels.enquire}</span>
         </a>
       </div>

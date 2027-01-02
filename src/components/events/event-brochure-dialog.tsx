@@ -208,7 +208,7 @@ export function EventBrochureDialog({
           onContactEvent(eventId);
         }}
       >
-        <span>{locale === "ta" ? "தொடர்பு கொள்ள" : "Contact Us"}</span>
+        <span>{locale === "ta" ? "தொடர்பு கொள்ளவும்" : "Contact Us"}</span>
       </Button>
     </div>
   );

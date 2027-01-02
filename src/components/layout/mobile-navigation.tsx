@@ -31,7 +31,6 @@ export function MobileNavigation({ locale, nav }: MobileNavigationProps) {
     { href: "#halls", label: nav.halls },
     { href: "#events", label: nav.events },
     { href: "#facilities", label: nav.facilities },
-    { href: "#gallery", label: nav.gallery },
     { href: "#contact", label: nav.contact },
   ];
 
@@ -78,7 +77,7 @@ export function MobileNavigation({ locale, nav }: MobileNavigationProps) {
             <a
               href="#enquiry"
               onClick={() => setOpen(false)}
-              className={getButtonClasses("primary", "md", "w-full")}
+              className={getButtonClasses("whatsapp", "md", "w-full")}
             >
               <WhatsAppIcon className="h-4 w-4 shrink-0" />
               <span>{nav.enquireWhatsApp}</span>
