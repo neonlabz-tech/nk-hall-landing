@@ -6,10 +6,8 @@ import { EnquiryQuickStart } from "@/components/sections/enquiry-quick-start";
 import { EventsSection } from "@/components/sections/events-section";
 import { FacilitiesSection } from "@/components/sections/facilities-section";
 import { FaqSection } from "@/components/sections/faq-section";
-import { GallerySection } from "@/components/sections/gallery-section";
 import { HallsSection } from "@/components/sections/halls-section";
 import { HeroSection } from "@/components/sections/hero-section";
-import { IntroductionSection } from "@/components/sections/introduction-section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { siteConfig } from "@/content/site-config";
 import { getDictionary, isValidLocale } from "@/lib/i18n";
@@ -51,21 +49,21 @@ export default async function LandingPage({
 
       <HeroSection locale={locale} hero={dictionary.hero} />
       <EnquiryQuickStart locale={locale} dictionary={dictionary} />
-      <IntroductionSection introduction={dictionary.introduction} />
       <HallsSection locale={locale} hallsSection={dictionary.hallsSection} />
       <EventsSection locale={locale} eventsSection={dictionary.eventsSection} />
       <FacilitiesSection locale={locale} facilitiesSection={dictionary.facilitiesSection} />
-      <GallerySection locale={locale} dictionary={dictionary} />
       <EnquiryProcessSection processSection={dictionary.processSection} />
 
-      <section id="enquiry" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section id="enquiry" className="pt-16 sm:pt-20">
+        <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={dictionary.enquiryForm.eyebrow}
             heading={dictionary.enquiryForm.heading}
             subtitle={dictionary.enquiryForm.subtitle}
           />
-          <div className="mt-10">
+        </div>
+        <div className="border-y border-gold-500/20 bg-plum-950 py-14 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <EnquiryForm locale={locale} dictionary={dictionary} />
           </div>
         </div>

@@ -26,7 +26,7 @@
   "hero": {
     "eyebrow": "Jaffna • NK1 & NK2 Halls",
     "heading": "A Beautiful Hall for\nYour Special Moments",
-    "subheading": "Explore our two halls in Jaffna for weddings, puberty functions, and family milestones, then connect directly with the NK Function Hall team.",
+    "subheading": "Elegant halls in Jaffna for weddings and family celebrations — connect with our team today.",
     "primaryCta": "Enquire About Your Event",
     "secondaryCta": "Explore Our Halls",
     "galleryCta": "View Gallery",
@@ -63,9 +63,9 @@
   },
   "eventsSection": {
     "eyebrow": "Event Categories",
-    "heading": "Hosting Every Milestone Celebration",
-    "subtitle": "View hall services, menus, and guidelines for each occasion, or contact our team directly.",
-    "contactEvent": "Contact Us",
+    "heading": "Every Celebration\nIs Unique.",
+    "subtitle": "Consult with our team for event arrangements tailored to your special day.",
+    "contactEvent": "Plan Your Event",
     "enquireEvent": "View Details"
   },
   "facilitiesSection": {
@@ -156,9 +156,11 @@
     "heading": "NK Function Hall, Jaffna",
     "subtitle": "Reach out directly using our verified venue contacts.",
     "whatsappLabel": "WhatsApp Enquiries",
-    "phoneLabel": "Telephone",
-    "secondaryPhoneLabel": "Secondary Telephone",
+    "phoneLabel": "Hotline",
+    "secondaryPhoneLabel": "Office",
+    "viberLabel": "Viber Only",
     "emailLabel": "Email",
+    "facebookLabel": "Facebook",
     "addressLabel": "Venue Address",
     "pendingVerification": "Verified contact details will be published before launch",
     "openMap": "Open in Google Maps",
@@ -166,12 +168,16 @@
     "startEnquiry": "Go to Enquiry Form"
   },
   "footer": {
-    "tagline": "NK1 & NK2 celebration halls in Jaffna.",
-    "navigationHeading": "Navigation",
-    "contactHeading": "Contact",
-    "privacyHeading": "Privacy & Data Flow",
-    "privacyText": "Public enquiry details are not stored in a database on this website. Details are only shared with NK Function Hall when you press Send in WhatsApp or submit an email enquiry.",
-    "copyright": "NK Function Hall, Jaffna. All rights reserved."
+    "tagline": "Elegant wedding and celebration halls in Jaffna, built for memorable family milestones.",
+    "badge": "Jaffna • NK1 & NK2 Halls",
+    "exploreHeading": "Quick Links",
+    "supportHeading": "Planning & Info",
+    "bookEnquiryLink": "Enquire now",
+    "faqLink": "FAQ",
+    "contactHeading": "Get in Touch",
+    "copyright": "NK Function Hall. All rights reserved.",
+    "developedByLabel": "Developed by",
+    "developerName": "NeonLabz (Pvt) Ltd."
   },
   "mobileBar": {
     "call": "Call",

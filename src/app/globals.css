@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-plum-950: #280a1b;
-  --color-plum-900: #3d112a;
-  --color-plum-800: #4a1533;
-  --color-plum-700: #632046;
-  --color-plum-100: #f4e8ef;
-  --color-plum-50: #faf3f7;
+  --color-plum-950: #220001;
+  --color-plum-900: #330002;
+  --color-plum-800: #470508;
+  --color-plum-700: #5c0a0e;
+  --color-plum-100: #f5e6e7;
+  --color-plum-50: #fbf3f4;
 
   --color-ivory-50: #fdfbf8;
   --color-ivory-100: #fbf8f3;
@@ -75,4 +75,23 @@
 
 .pb-safe {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+  }
 }
